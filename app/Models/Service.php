@@ -34,6 +34,7 @@ class Service extends Model
     protected function casts(): array
     {
         return [
+            'posyandu_id' => 'integer',
             'category' => ServiceCategory::class,
             'is_active' => 'boolean',
         ];

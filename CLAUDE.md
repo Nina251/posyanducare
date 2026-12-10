@@ -7,12 +7,12 @@ Sistem informasi multi-Posyandu (Laravel 13 monolith, Blade, MySQL). Pengunjung 
 - `php` di PATH adalah XAMPP 8.0 → **jangan dipakai**. Gunakan:
   `C:\laragon\bin\php\php-8.4.12-nts-Win32-vs17-x64\php.exe`
 - Ekstensi `zip`, `curl`, `pdo_sqlite`, `sqlite3` tidak aktif di php.ini Laragon. Muat per perintah:
-  `-d extension=pdo_sqlite -d extension=sqlite3` (test) dan `-d extension=zip -d extension=curl` (composer).
+  `-d extension=pdo_sqlite -d extension=sqlite3 -d extension=gd` (test; gd untuk gambar palsu di test upload) dan `-d extension=zip -d extension=curl` (composer).
 - Composer: `& $php -d extension=zip -d extension=curl C:\composer\composer.phar <cmd>`
 - MySQL: Laragon MySQL 8.4 di **port 3307** (3306 dipakai service Windows MySQL80 yang bukan milik proyek). Jalankan bila belum hidup:
   `& "C:\laragon\bin\mysql\mysql-8.4.3-winx64\bin\mysqld.exe" --defaults-file="C:\laragon\bin\mysql\mysql-8.4.3-winx64\my.ini" --port=3307 --mysqlx=OFF --console`
 - Database: `posyandu_care` (dev). Test memakai SQLite in-memory (`phpunit.xml`).
-- Jalankan test: `& $php -d extension=pdo_sqlite -d extension=sqlite3 vendor\bin\phpunit`
+- Jalankan test: `& $php -d extension=pdo_sqlite -d extension=sqlite3 -d extension=gd vendor\bin\phpunit`
   (`php artisan test` meluncurkan proses PHP baru tanpa flag `-d`, jadi panggil phpunit langsung.)
 - PowerShell 5.1: `Set-Content -Encoding utf8` menulis BOM → merusak file PHP. Gunakan tool Write/Edit.
 

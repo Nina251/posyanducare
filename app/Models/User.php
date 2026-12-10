@@ -51,6 +51,7 @@ class User extends Authenticatable
         return [
             'password' => 'hashed',
             'role' => UserRole::class,
+            'posyandu_id' => 'integer',
             'is_active' => 'boolean',
             'last_login_at' => 'datetime',
         ];

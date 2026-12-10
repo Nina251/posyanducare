@@ -26,6 +26,32 @@ return [
     ],
 
     /*
+    | Checklist persiapan kunjungan (FR-PUB-016) — konten statis dari desain Figma
+    | "Checklist". Status centang hanya di localStorage peramban, tidak disimpan di database.
+    */
+    'checklist' => [
+        ['key' => 'dokumen', 'title' => 'Buku KIA / KMS', 'description' => 'Dokumen utama untuk mencatat hasil timbang dan imunisasi.', 'items' => [
+            ['key' => 'buku-kia', 'label' => 'Buku KIA (buku merah muda)', 'hint' => 'Termasuk halaman KMS anak'],
+            ['key' => 'kms-lama', 'label' => 'KMS lama, bila masih dipakai', 'hint' => 'Bawa juga bila anak pindah dari Posyandu lain'],
+        ]],
+        ['key' => 'identitas', 'title' => 'Identitas yang diperlukan', 'description' => 'Biasanya hanya diminta saat kunjungan pertama atau pindah Posyandu.', 'items' => [
+            ['key' => 'ktp', 'label' => 'KTP orang tua atau wali', 'hint' => null],
+            ['key' => 'kk', 'label' => 'Kartu Keluarga atau fotokopinya', 'hint' => 'Untuk pendaftaran anak baru'],
+        ]],
+        ['key' => 'perlengkapan', 'title' => 'Perlengkapan anak', 'description' => 'Membantu proses penimbangan dan pengukuran.', 'items' => [
+            ['key' => 'kain-gendong', 'label' => 'Kain gendong atau sarung', 'hint' => 'Dipakai saat ditimbang dengan dacin'],
+            ['key' => 'popok', 'label' => 'Popok cadangan', 'hint' => null],
+            ['key' => 'baju-ganti', 'label' => 'Baju ganti yang tipis', 'hint' => 'Anak ditimbang dengan pakaian seringan mungkin'],
+        ]],
+        ['key' => 'pribadi', 'title' => 'Kebutuhan pribadi anak', 'description' => 'Agar anak tetap nyaman selama menunggu giliran.', 'items' => [
+            ['key' => 'minum', 'label' => 'Air minum atau botol susu', 'hint' => null],
+            ['key' => 'camilan', 'label' => 'Camilan sehat', 'hint' => 'Buah potong, roti, atau biskuit bayi'],
+            ['key' => 'mainan', 'label' => 'Mainan kecil atau buku cerita', 'hint' => null],
+            ['key' => 'tisu', 'label' => 'Tisu basah dan tisu kering', 'hint' => null],
+        ]],
+    ],
+
+    /*
     | Kredensial akun demo untuk seeder. Jangan isi nilai produksi di repository;
     | isi lewat .env. Bila password kosong, seeder membuat password acak dan
     | mencetaknya ke konsol.

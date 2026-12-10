@@ -9,11 +9,12 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
 
 /**
  * @property int $id
  * @property int $posyandu_id
- * @property \Illuminate\Support\Carbon $date
+ * @property Carbon $date
  * @property ScheduleStatus $status
  * @property PublicationStatus $publication_status
  */
@@ -42,6 +43,7 @@ class Schedule extends Model
     protected function casts(): array
     {
         return [
+            'posyandu_id' => 'integer',
             'date' => 'date',
             'status' => ScheduleStatus::class,
             'publication_status' => PublicationStatus::class,
