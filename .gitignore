@@ -29,3 +29,6 @@ Thumbs.db
 # Knowledge graph lokal (graphify)
 graphify-out/
 
+
+# Screenshot referensi Figma (lokal, besar; sumber kebenaran tetap file Figma)
+/docs/05-frontend-design/screens/

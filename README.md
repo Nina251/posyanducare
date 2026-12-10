@@ -35,6 +35,7 @@ Password diambil dari `.env` (`SEED_ADMIN_PASSWORD`, `SEED_KADER_PASSWORD`).
 | `docs/02-database-design` | ERD, kamus data, normalisasi, constraint, pemetaan UI–DB |
 | `docs/03-technical-design` | Arsitektur, peta route, desain keamanan |
 | `docs/04-backend-documentation` | Modul backend, setup, laporan test, panduan integrasi Figma |
+| `docs/05-frontend-design` | Analisis desain Figma: token, komponen, spesifikasi halaman, aturan frontend |
 | `PROJECT_PROGRESS.md` | Status per phase |
 
 Tampilan di `resources/views/backend-testing` bersifat sementara untuk uji backend, bukan desain final.

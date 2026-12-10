@@ -45,7 +45,16 @@ Sistem informasi multi-Posyandu (Laravel 13 monolith, Blade, MySQL). Pengunjung 
 ## Dokumentasi
 
 `docs/01-system-analysis`, `docs/02-database-design`, `docs/03-technical-design`, `docs/04-backend-documentation`, `PROJECT_PROGRESS.md`.
-Desain Figma: file `UaOw9kUn0OVzGD4MSBNot6` (frame Beranda, Login, Hasil kosong belum diperiksa — kuota MCP).
+Desain Figma: file `UaOw9kUn0OVzGD4MSBNot6`, semua frame sudah dianalisis di `docs/05-frontend-design/figma-design-reference.md`.
+
+## Frontend (acuan Figma)
+
+- Figma adalah acuan visual; **jangan mengubah file Figma**. Frame halaman berupa bitmap datar, jadi pakai token frame Fondasi (`1:88`) dan screenshot `docs/05-frontend-design/screens/` (lokal, tidak di-commit).
+- Stack: Blade + Bootstrap 5 + CSS token `--pc-*`, dibundel Vite (npm lokal proyek). Jangan Tailwind, React/Vue, atau CDN runtime.
+- Font Archivo / Archivo Narrow; ikon Lucide SVG lokal; ilustrasi thumbnail SVG per `ThumbnailPreset`.
+- Output selalu `{{ }}`; `{!! !!}` hanya untuk konten artikel yang sudah disanitasi.
+- UI Kader tidak pernah menampilkan aksi hapus; Posyandu nonaktif tidak tampil di publik meski ada di desain.
+- Angka di desain adalah contoh; tampilkan data dari database. Jangan tampilkan password demo di UI.
 
 ## Graphify
 

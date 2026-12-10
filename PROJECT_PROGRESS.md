@@ -14,19 +14,20 @@ Terakhir diperbarui: 2026-12-10
 | 8. Dashboard Data Logic | Selesai | DashboardService Admin & Kader, angka dari database |
 | 9. Testing & Debugging | Selesai | 87 test / 465 assertion lulus; uji HTTP manual; Pint — commit `b8e5af4` |
 | 10. Completion Report | Selesai | `docs/04-backend-documentation`, README |
+| 11. Analisis desain Figma | Selesai | 30 frame diperiksa (publik, Admin, Kader, mobile); `docs/05-frontend-design/figma-design-reference.md` |
 
 ## Data seed (database dev)
 8 Posyandu (1 nonaktif), 9 user (1 Admin, 8 Kader; 1 nonaktif), 27 jadwal (1 draf, 1 dibatalkan), 22 layanan, 8 artikel (7 terbit, 1 draf).
 
 ## Belum dikerjakan / keterbatasan
 - Desain final Figma belum diintegrasikan; view saat ini `resources/views/backend-testing` (sementara).
-- Frame Figma Beranda, Login, Cari Posyandu — Hasil kosong, dan varian mobile belum diperiksa (kuota Figma MCP).
-- Peta interaktif dan Chart.js belum dipasang (data sudah tersedia).
+- Frame Figma berupa bitmap datar; token resmi hanya dari frame Fondasi (lihat referensi desain §1).
+- Keputusan terbuka: peta (Leaflet vs skematis), editor artikel, flag mode demo (referensi desain §9).
 - Lupa password tidak dibuat (reset dilakukan Admin; tabel `password_reset_tokens` dihapus sesuai scope).
 - Belum push ke GitHub (menunggu persetujuan).
 
 ## Langkah berikutnya
-1. Periksa frame Figma yang tersisa.
-2. Integrasi view final sesuai `docs/04-backend-documentation/frontend-integration-guide.md`.
-3. Pasang Vite + Bootstrap 5 + Chart.js lokal; peta Leaflet.
+1. Putuskan hal terbuka di referensi desain §9.
+2. Ganti Tailwind dengan Bootstrap 5 + font Archivo via Vite (lokal proyek).
+3. Integrasi view final sesuai `docs/05-frontend-design/figma-design-reference.md` dan `docs/04-backend-documentation/frontend-integration-guide.md`.
 4. Jalankan ulang test setelah integrasi.
