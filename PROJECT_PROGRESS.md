@@ -19,7 +19,7 @@ Terakhir diperbarui: 2026-12-11
 | 13. FE — Website publik | Selesai | Beranda, Cari Posyandu (daftar + peta Leaflet), detail, Jadwal (daftar + kalender), Layanan, Edukasi + artikel, Checklist (localStorage), Login; dicek visual vs Figma pada 1440px |
 | 14. FE — Dashboard Admin | Selesai | Layout panel (sidebar, topbar), dashboard (sapaan, 4 statistik, grafik Chart.js per kecamatan, jadwal mendatang, aktivitas), CRUD Posyandu/Kader/Jadwal/Layanan/Artikel dengan laci form, editor artikel, Pengaturan Akun; diuji Playwright (validasi, wilayah bertingkat, tambah/ubah/hapus) |
 | 15. FE — Dashboard Kader | Selesai | Dashboard (sapaan, kegiatan berikutnya, panel Posyandu bertugas, 3 statistik, jadwal mendatang, aksi cepat, aktivitas), Jadwal & Layanan dengan callout gembok dan tanpa aksi hapus, form dengan Posyandu terkunci + lokasi otomatis, Profil (email read-only); diuji Playwright: 0 tombol hapus, Posyandu lain & area Admin 403 |
-| 16. FE — Responsive, keamanan, uji akhir | Belum | — |
+| 16. FE — Responsive, keamanan, uji akhir | Selesai | Halaman error 403/404/419/429/500/503 (pola empty-state), tombol navbar "Dashboard" saat sudah login; perbaikan mobile 390px (beranda, judul halaman, tabel scroll, sidebar overlay); keamanan: `{!! !!}` hanya untuk konten artikel tersanitasi (tips checklist kini di-escape), semua form POST ber-`@csrf`, tanpa inline JS; 87 test / 465 assertion lulus |
 
 ## Keputusan frontend
 - Peta: Leaflet + tile OpenStreetMap, pin dari koordinat yang dicatat Admin (label jujur di peta).
@@ -43,6 +43,6 @@ Terakhir diperbarui: 2026-12-11
 - Belum push ke GitHub (menunggu persetujuan).
 
 ## Langkah berikutnya
-1. Halaman error 403/404/419/500 sesuai pola desain.
-2. Uji fungsional tambahan sesuai kebutuhan.
-3. Cek responsive (frame mobile), keamanan, uji fungsional Playwright.
+1. Review oleh pengguna, lalu persetujuan push ke GitHub.
+2. Opsional: jadikan skenario Playwright sebagai test browser otomatis.
+3. Opsional: bersihkan entri `activity_logs` dari sesi uji Playwright di database dev.

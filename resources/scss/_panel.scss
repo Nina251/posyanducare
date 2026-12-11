@@ -130,6 +130,7 @@ $pc-sidebar-w: 264px;
         gap: 1rem;
         padding: 1.1rem 1.25rem;
         border-bottom: 1px solid var(--pc-line-soft);
+        flex-wrap: wrap;
         h2 { font-size: 1.0625rem; font-weight: 700; margin: 0; }
     }
     &__body { padding: 1.25rem; }
@@ -436,3 +437,6 @@ $pc-sidebar-w: 264px;
         flex-shrink: 0;
     }
 }
+
+// Ponsel: judul halaman panel bertumpuk, tombol aksi tidak terpecah
+.pc-page-title { flex-wrap: wrap; .btn { white-space: nowrap; } }

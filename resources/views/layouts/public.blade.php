@@ -1,6 +1,8 @@
 @extends('layouts.base')
 
 @php
+    // Pengelola yang sudah login diarahkan ke panelnya; pengunjung melihat tombol Masuk Pengelola.
+    $panelUrl = auth()->check() ? (auth()->user()->isAdmin() ? route('admin.dashboard') : route('kader.dashboard')) : null;
     $nav = [
         ['label' => 'Beranda', 'route' => 'public.home', 'active' => 'public.home'],
         ['label' => 'Cari Posyandu', 'route' => 'public.posyandu.index', 'active' => 'public.posyandu.*'],
@@ -26,8 +28,8 @@
                 @endforeach
             </ul>
             <div class="d-flex align-items-center gap-2">
-                <a href="{{ route('login') }}" class="btn btn-login d-none d-lg-inline-flex">
-                    <x-icon name="lock" size="16" /> Masuk Pengelola
+                <a href="{{ $panelUrl ?? route('login') }}" class="btn btn-login d-none d-lg-inline-flex">
+                    <x-icon :name="$panelUrl ? 'layout-grid' : 'lock'" size="16" /> {{ $panelUrl ? 'Dashboard' : 'Masuk Pengelola' }}
                 </a>
                 <button class="btn btn-menu d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#menu-publik" aria-controls="menu-publik">
                     <x-icon name="menu" size="18" /> Menu
@@ -45,7 +47,7 @@
             @foreach ($nav as $item)
                 <a href="{{ route($item['route']) }}" @class(['menu-link', 'is-active' => request()->routeIs($item['active'])])>{{ $item['label'] }}</a>
             @endforeach
-            <a href="{{ route('login') }}" class="btn btn-light w-100 mt-4"><x-icon name="lock" size="16" /> Masuk Pengelola</a>
+            <a href="{{ $panelUrl ?? route('login') }}" class="btn btn-light w-100 mt-4"><x-icon :name="$panelUrl ? 'layout-grid' : 'lock'" size="16" /> {{ $panelUrl ? 'Dashboard' : 'Masuk Pengelola' }}</a>
         </div>
     </div>
 

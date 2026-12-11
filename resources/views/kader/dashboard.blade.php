@@ -49,7 +49,7 @@
             ['Jadwal mendatang', 'clock', $schedule['upcoming'], $schedule['upcoming_draft'].' masih draf', 'schedule-upcoming'],
             ['Total layanan', 'heart', $service['total'], $service['active'].' aktif', 'service-total'],
         ] as [$label, $icon, $value, $note, $key])
-            <div class="col-sm-4">
+            <div class="col-6 col-md-4">
                 <div class="pc-card pc-stat" data-stat="{{ $key }}">
                     <div class="pc-stat__label">{{ $label }} <x-icon :name="$icon" size="20" /></div>
                     <div class="pc-stat__value">{{ $value }}</div>

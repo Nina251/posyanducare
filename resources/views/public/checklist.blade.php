@@ -53,7 +53,14 @@
                                 <strong class="d-block mb-1">Sebelum berangkat</strong>
                                 <ul class="small mb-0 ps-3">
                                     @foreach (config('posyanducare.checklist_tips') as $tip)
-                                        <li>{!! str_replace('Jadwal', '<a href="'.e(route('public.jadwal.index')).'" class="text-green text-decoration-underline">Jadwal</a>', e($tip)) !!}</li>
+                                        @php([$before, $after] = array_pad(explode('Jadwal', $tip, 2), 2, null))
+                                        <li>
+                                            {{ $before }}
+                                            @if ($after !== null)
+                                                <a href="{{ route('public.jadwal.index') }}" class="text-green text-decoration-underline">Jadwal</a>{{ $after }}
+                                            @endif
+                                        </li>
+
                                     @endforeach
                                 </ul>
                             </div>

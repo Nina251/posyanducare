@@ -38,10 +38,10 @@
                                 <span class="pc-tear__day">{{ $next_schedule->date->day }}</span>
                                 <span class="pc-tear__month">{{ $next_schedule->date->translatedFormat('M') }}</span>
                             </div>
-                            <div class="pc-tear__body d-flex justify-content-between gap-3">
+                            <div class="pc-tear__body d-flex flex-column-reverse flex-sm-row justify-content-between align-items-start gap-2 gap-sm-3">
                                 <div>
                                     <strong class="d-block mb-2" style="font-size:1.0625rem">{{ $next_schedule->posyandu->name }}</strong>
-                                    <span class="pc-meta me-3"><x-icon name="clock" size="16" /> {{ $next_schedule->timeRange() }} WIB</span>
+                                    <span class="pc-meta me-3 text-nowrap"><x-icon name="clock" size="16" /> {{ $next_schedule->timeRange() }} WIB</span>
                                     <span class="pc-meta"><x-icon name="map-pin" size="16" /> {{ $next_schedule->location }}</span>
                                 </div>
                                 <div><x-stamp :status="$next_schedule->status" /></div>

@@ -386,3 +386,10 @@
 .pc-disclaimer { border: 1.5px solid var(--pc-ink) !important; padding: 1.2rem 1.35rem; }
 .pc-article-body blockquote { border: 1px solid #F2DE96; border-left-width: 1px; border-radius: .5rem; padding: 1.1rem 1.35rem; }
 .pc-schedule-row__sub a { color: inherit; }
+
+// Ponsel: kepala section bertumpuk, tombol tidak terpecah; badge jumlah kalender disembunyikan (lingkaran merah tetap jadi penanda)
+@media (max-width: 575.98px) {
+    .pc-section-head { flex-direction: column; align-items: flex-start; margin-bottom: 1.75rem; }
+    .pc-calendar__count { display: none; }
+}
+.pc-section-head .btn { white-space: nowrap; flex-shrink: 0; }
