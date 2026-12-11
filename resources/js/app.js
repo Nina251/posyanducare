@@ -2,7 +2,7 @@ import 'bootstrap/js/dist/offcanvas';
 import 'bootstrap/js/dist/collapse';
 import 'bootstrap/js/dist/modal';
 
-import { initPasswordToggles, initCharCounters, initAutoSubmit, initConfirmForms, initRegionCascade, initSidebar, initLocationPrefill } from './modules/forms';
+import { initPasswordToggles, initCharCounters, initAutoSubmit, initConfirmForms, initRegionCascade, initSidebar, initLocationPrefill, initDrawer, initStatusButtons, initThumbPreview } from './modules/forms';
 import { initChecklist } from './modules/checklist';
 import { initEditor } from './modules/editor';
 
@@ -14,6 +14,9 @@ document.addEventListener('DOMContentLoaded', () => {
     initConfirmForms();
     initRegionCascade();
     initLocationPrefill();
+    initDrawer();
+    initStatusButtons();
+    initThumbPreview();
     initChecklist();
     initEditor();
 

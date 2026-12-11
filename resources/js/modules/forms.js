@@ -109,3 +109,42 @@ export function initLocationPrefill() {
         if (!touched || input.value === '') { input.value = location; touched = false; }
     });
 }
+
+/** Laci form: Escape menutup (kembali ke halaman asal), fokus ke field bermasalah/pertama, body tidak ikut scroll. */
+export function initDrawer() {
+    const drawer = document.querySelector('[data-drawer]');
+    if (!drawer) return;
+    document.body.style.overflow = 'hidden';
+    const target = drawer.querySelector('.is-invalid') || drawer.querySelector('.pc-drawer__body input:not([type=hidden]), .pc-drawer__body select, .pc-drawer__body textarea');
+    target?.focus({ preventScroll: true });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && drawer.dataset.drawerClose) window.location.href = drawer.dataset.drawerClose;
+    });
+}
+
+/** Tombol "Simpan draf" / "Terbitkan": memilih radio status sebelum form dikirim. Tanpa JS, radio yang dipilih tetap dipakai. */
+export function initStatusButtons() {
+    document.querySelectorAll('[data-set-status]').forEach((button) => {
+        button.addEventListener('click', () => {
+            const radio = button.form?.querySelector(`input[name="status"][value="${button.dataset.setStatus}"]`);
+            if (radio) radio.checked = true;
+        });
+    });
+}
+
+/** Pratinjau thumbnail artikel: chip preset mengganti gambar pratinjau; unggahan menampilkan berkas lokal. */
+export function initThumbPreview() {
+    const preview = document.querySelector('[data-thumb-preview]');
+    if (!preview) return;
+    document.querySelectorAll('[data-thumb-src]').forEach((input) => {
+        input.addEventListener('change', () => { if (input.checked) preview.src = input.dataset.thumbSrc; });
+    });
+    const file = document.querySelector('[data-thumb-file]');
+    const label = document.querySelector('[data-thumb-file-name]');
+    file?.addEventListener('change', () => {
+        const chosen = file.files?.[0];
+        if (!chosen) return;
+        if (label) label.textContent = chosen.name;
+        if (chosen.type.startsWith('image/')) preview.src = URL.createObjectURL(chosen);
+    });
+}

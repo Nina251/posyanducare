@@ -7,7 +7,7 @@ export function initEditor() {
     document.querySelectorAll('[data-editor]').forEach((root) => {
         const textarea = root.querySelector('textarea');
         const area = root.querySelector('[data-editor-area]');
-        const words = root.querySelector('[data-editor-words]');
+        const words = root.querySelector('[data-editor-words]') || root.parentElement?.querySelector('[data-editor-words]');
         if (!textarea || !area) return;
 
         area.innerHTML = textarea.value;

@@ -18,7 +18,7 @@ export function initDistrictChart() {
             data: {
                 labels,
                 datasets: [
-                    { data: values, backgroundColor: color, borderRadius: 3, barThickness: 20, grouped: false, order: 1, label: 'Posyandu aktif' },
+                    { data: values, backgroundColor: color, borderRadius: 3, barThickness: 20, maxBarThickness: 20, grouped: false, order: 1, label: 'Posyandu aktif' },
                     { data: labels.map(() => max), backgroundColor: track, borderRadius: 3, barThickness: 20, grouped: false, order: 2, label: '' },
                 ],
             },
@@ -32,7 +32,8 @@ export function initDistrictChart() {
                     y: {
                         grid: { display: false },
                         border: { display: false },
-                        ticks: { color: ink, font: { family: font, size: 14, weight: 600 }, padding: 14 },
+                        ticks: { color: ink, font: { family: font, size: 14, weight: 600 }, padding: 14, crossAlign: 'far' },
+                        afterFit: (scale) => { scale.width = 132; },
                     },
                 },
                 plugins: {

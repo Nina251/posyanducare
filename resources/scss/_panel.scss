@@ -218,8 +218,11 @@ $pc-sidebar-w: 264px;
     justify-content: flex-end;
     background: rgba(22, 22, 22, .45);
 }
+.pc-drawer-backdrop { position: absolute; inset: 0; cursor: default; }
 .pc-drawer {
+    position: relative;
     width: min(560px, 100%);
+    &.is-wide { width: min(880px, 100%); }
     height: 100%;
     background: var(--pc-paper);
     border-left: 1.5px solid var(--pc-ink);
@@ -233,20 +236,21 @@ $pc-sidebar-w: 264px;
         padding: 1.4rem 1.5rem 1.2rem;
         border-bottom: 1.5px solid var(--pc-ink);
         background: var(--pc-white);
-        h1 { font-family: var(--pc-font-narrow); font-weight: 700; font-size: 1.875rem; line-height: 1.1; margin: 0; }
+        h1 { font-weight: 700; font-size: 1.25rem; line-height: 1.3; margin: 0; }
         p { margin: .35rem 0 0; font-size: .875rem; color: #5A5A56; }
     }
     &__close {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 2.4rem;
-        height: 2.4rem;
-        border-radius: .45rem;
-        background: var(--pc-green);
-        color: #fff;
+        width: 3rem;
+        height: 3rem;
+        border-radius: .6rem;
+        border: 2px solid var(--pc-green);
+        background: var(--pc-white);
+        color: var(--pc-ink);
         flex-shrink: 0;
-        &:hover { background: #0C5A3E; color: #fff; }
+        &:hover { background: var(--pc-mint); color: var(--pc-ink); }
     }
     &__body { flex: 1; overflow-y: auto; padding: 1.4rem 1.5rem; }
     &__foot {
@@ -347,3 +351,88 @@ $pc-sidebar-w: 264px;
     .pc-content { padding: 1.25rem 1rem; }
 }
 @media (prefers-reduced-motion: reduce) { .pc-sidebar { transition: none; } }
+
+// Daftar informasi dua kolom (Informasi akun, halaman detail panel)
+.pc-info {
+    margin: 0;
+    > div {
+        display: grid;
+        grid-template-columns: minmax(7rem, 38%) 1fr;
+        gap: 1rem;
+        padding: .9rem 0;
+        border-bottom: 1px solid var(--pc-line-soft);
+    }
+    dt { font-weight: 600; color: #5A5A56; font-size: .9375rem; }
+    dd { margin: 0; font-size: .9375rem; overflow-wrap: anywhere; }
+}
+
+// Kotak gembok (Posyandu tetap untuk Kader)
+.pc-lockbox {
+    display: flex;
+    gap: .75rem;
+    align-items: flex-start;
+    padding: .9rem 1rem;
+    border: 1.5px dashed #A3A29C;
+    border-radius: .6rem;
+    background: var(--pc-paper-2);
+    font-size: .9375rem;
+    strong { display: block; }
+    small { color: #5A5A56; }
+    .pc-icon { color: #5A5A56; margin-top: .15rem; }
+}
+
+// Aksi cepat
+.pc-quick { display: grid; gap: .6rem; .btn { justify-content: flex-start; padding: .7rem 1rem; } }
+
+// Judul artikel di editor
+.pc-title-input { font-family: var(--pc-font-narrow); font-weight: 700; font-size: 1.75rem !important; padding: .6rem .9rem; }
+
+// Panel Posyandu Kader (mint)
+.pc-assigned {
+    background: var(--pc-mint);
+    border: 1.5px solid var(--pc-green);
+    border-radius: .75rem;
+    padding: 1rem 1.15rem;
+    small { display: block; font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--pc-green); }
+    strong { display: block; font-size: 1.125rem; margin: .2rem 0; }
+    span { font-size: .875rem; color: #3F3F3C; }
+}
+
+// Ikon layanan bulat (tabel & detail)
+.pc-icon-tile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--pc-mint);
+    color: var(--pc-green);
+    flex-shrink: 0;
+    &.is-lg { width: 3.5rem; height: 3.5rem; }
+}
+
+// Kotak mint "Posyandu tempat bertugas" (dashboard Kader)
+.pc-assigned-box {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.1rem;
+    border-radius: .6rem;
+    background: #E2EEE7;
+    max-width: 56rem;
+    small { display: block; font-size: .8125rem; color: var(--pc-green); }
+    strong { display: block; font-size: 1.125rem; margin: .1rem 0; }
+    span:not(.pc-assigned-box__icon) { font-size: .875rem; color: var(--pc-green-dark); }
+    &__icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 3rem;
+        height: 3rem;
+        border-radius: .5rem;
+        background: var(--pc-green);
+        color: #fff;
+        flex-shrink: 0;
+    }
+}

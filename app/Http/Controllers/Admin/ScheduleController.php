@@ -24,7 +24,7 @@ class ScheduleController extends Controller
         $this->authorize('viewAny', Schedule::class);
         $filters = $this->filters($request, ['search', 'posyandu_id', 'month', 'status', 'publication']);
 
-        return view('backend-testing.schedules.index', [
+        return view('panel.schedules.index', [
             'schedules' => $this->schedules->paginateFor($request->user(), $filters),
             'filters' => $filters,
             'posyanduOptions' => $this->posyandus->options(),
@@ -36,7 +36,7 @@ class ScheduleController extends Controller
     {
         $this->authorize('create', Schedule::class);
 
-        return view('backend-testing.schedules.form', [
+        return view('panel.schedules.form', [
             'schedule' => new Schedule(['status' => ScheduleStatus::Upcoming]),
             'posyanduOptions' => $this->posyandus->options(),
             'routePrefix' => 'admin',
@@ -54,14 +54,14 @@ class ScheduleController extends Controller
     {
         $this->authorize('view', $schedule);
 
-        return view('backend-testing.schedules.show', ['schedule' => $schedule->load(['posyandu', 'creator', 'editor']), 'routePrefix' => 'admin']);
+        return view('panel.schedules.show', ['schedule' => $schedule->load(['posyandu', 'creator', 'editor']), 'routePrefix' => 'admin']);
     }
 
     public function edit(Schedule $schedule): View
     {
         $this->authorize('update', $schedule);
 
-        return view('backend-testing.schedules.form', ['schedule' => $schedule, 'posyanduOptions' => $this->posyandus->options(), 'routePrefix' => 'admin']);
+        return view('panel.schedules.form', ['schedule' => $schedule, 'posyanduOptions' => $this->posyandus->options(), 'routePrefix' => 'admin']);
     }
 
     public function update(ScheduleRequest $request, Schedule $schedule): RedirectResponse

@@ -26,7 +26,7 @@ class KaderController extends Controller
         $this->authorize('viewAny', User::class);
         $filters = $this->filters($request, ['search', 'posyandu_id', 'status']);
 
-        return view('backend-testing.admin.kader.index', [
+        return view('admin.kader.index', [
             'kaders' => $this->kaders->paginate($filters),
             'filters' => $filters,
             'posyanduOptions' => $this->posyandus->options(),
@@ -37,7 +37,7 @@ class KaderController extends Controller
     {
         $this->authorize('create', User::class);
 
-        return view('backend-testing.admin.kader.form', ['kader' => new User(['is_active' => true]), 'posyanduOptions' => $this->posyandus->options()]);
+        return view('admin.kader.form', ['kader' => new User(['is_active' => true]), 'posyanduOptions' => $this->posyandus->options()]);
     }
 
     public function store(KaderRequest $request): RedirectResponse
@@ -51,14 +51,14 @@ class KaderController extends Controller
     {
         $this->authorize('view', $kader);
 
-        return view('backend-testing.admin.kader.show', ['kader' => $kader->load('posyandu')]);
+        return view('admin.kader.show', ['kader' => $kader->load('posyandu')]);
     }
 
     public function edit(User $kader): View
     {
         $this->authorize('update', $kader);
 
-        return view('backend-testing.admin.kader.form', ['kader' => $kader, 'posyanduOptions' => $this->posyandus->options()]);
+        return view('admin.kader.form', ['kader' => $kader, 'posyanduOptions' => $this->posyandus->options()]);
     }
 
     public function update(KaderRequest $request, User $kader): RedirectResponse

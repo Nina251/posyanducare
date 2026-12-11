@@ -10,6 +10,6 @@ class DashboardController extends Controller
 {
     public function __invoke(DashboardService $dashboard): View
     {
-        return view('backend-testing.admin.dashboard', $dashboard->admin());
+        return view('admin.dashboard', $dashboard->admin());
     }
 }

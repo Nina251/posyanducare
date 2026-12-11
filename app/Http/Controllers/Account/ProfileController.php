@@ -19,7 +19,7 @@ class ProfileController extends Controller
 
     public function edit(Request $request): View
     {
-        return view('backend-testing.account.profile', ['user' => $request->user()->load('posyandu')]);
+        return view('account.profile', ['user' => $request->user()->load('posyandu')]);
     }
 
     public function update(UpdateProfileRequest $request): RedirectResponse

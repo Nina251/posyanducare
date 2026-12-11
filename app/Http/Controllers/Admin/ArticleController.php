@@ -20,14 +20,14 @@ class ArticleController extends Controller
         $this->authorize('viewAny', Article::class);
         $filters = $this->filters($request, ['search', 'category', 'status']);
 
-        return view('backend-testing.admin.article.index', ['articles' => $this->articles->paginate($filters), 'filters' => $filters]);
+        return view('admin.article.index', ['articles' => $this->articles->paginate($filters), 'filters' => $filters]);
     }
 
     public function create(): View
     {
         $this->authorize('create', Article::class);
 
-        return view('backend-testing.admin.article.form', ['article' => new Article(['status' => ArticleStatus::Draft, 'published_at' => today()])]);
+        return view('admin.article.form', ['article' => new Article(['status' => ArticleStatus::Draft, 'published_at' => today()])]);
     }
 
     public function store(ArticleRequest $request): RedirectResponse
@@ -41,14 +41,14 @@ class ArticleController extends Controller
     {
         $this->authorize('view', $article);
 
-        return view('backend-testing.admin.article.show', ['article' => $article->load('author')]);
+        return view('admin.article.show', ['article' => $article->load('author')]);
     }
 
     public function edit(Article $article): View
     {
         $this->authorize('update', $article);
 
-        return view('backend-testing.admin.article.form', ['article' => $article]);
+        return view('admin.article.form', ['article' => $article]);
     }
 
     public function update(ArticleRequest $request, Article $article): RedirectResponse

@@ -17,7 +17,7 @@ Terakhir diperbarui: 2026-12-11
 | 11. Analisis desain Figma | Selesai | 30 frame diperiksa; `docs/05-frontend-design/figma-design-reference.md` |
 | 12. FE — Foundation | Selesai | Bootstrap 5.3 + Sass token `--pc-*`, Archivo (fontsource), ikon Lucide lokal, Chart.js, Leaflet via Vite; Tailwind dilepas |
 | 13. FE — Website publik | Selesai | Beranda, Cari Posyandu (daftar + peta Leaflet), detail, Jadwal (daftar + kalender), Layanan, Edukasi + artikel, Checklist (localStorage), Login; dicek visual vs Figma pada 1440px |
-| 14. FE — Dashboard Admin | Belum | — |
+| 14. FE — Dashboard Admin | Selesai | Layout panel (sidebar, topbar), dashboard (sapaan, 4 statistik, grafik Chart.js per kecamatan, jadwal mendatang, aktivitas), CRUD Posyandu/Kader/Jadwal/Layanan/Artikel dengan laci form, editor artikel, Pengaturan Akun; diuji Playwright (validasi, wilayah bertingkat, tambah/ubah/hapus) |
 | 15. FE — Dashboard Kader | Belum | — |
 | 16. FE — Responsive, keamanan, uji akhir | Belum | — |
 
@@ -36,12 +36,13 @@ Terakhir diperbarui: 2026-12-11
 - Port 3307 kini dipakai MariaDB XAMPP (bukan milik proyek). Selama sesi ini Laragon MySQL dijalankan di port 3308 dan server dev memakai `DB_PORT=3308` sebagai variabel lingkungan (`.env` tidak diubah).
 
 ## Belum dikerjakan / keterbatasan
-- Panel Admin, panel Kader, dan halaman Profil masih memakai view sementara `resources/views/backend-testing`.
+- View sementara `resources/views/backend-testing` tidak lagi dipakai controller (dibiarkan, tidak dihapus).
+- Pesan validasi Bahasa Indonesia: `lang/id/validation.php`.
 - Frame Figma berupa bitmap datar; token resmi hanya dari frame Fondasi.
 - Lupa password tidak dibuat (reset dilakukan Admin).
 - Belum push ke GitHub (menunggu persetujuan).
 
 ## Langkah berikutnya
-1. Layout panel (sidebar, topbar) + dashboard & CRUD Admin.
+1. Halaman error 403/404/419/500 sesuai pola desain.
 2. Dashboard & CRUD Kader (tanpa aksi hapus).
 3. Cek responsive (frame mobile), keamanan, uji fungsional Playwright.

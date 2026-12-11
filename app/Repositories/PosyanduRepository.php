@@ -79,7 +79,7 @@ class PosyanduRepository
         return Posyandu::query()
             ->when($onlyActive, fn (Builder $q) => $q->active())
             ->orderBy('name')
-            ->get(['id', 'name', 'is_active']);
+            ->get(['id', 'name', 'is_active', 'activity_location']);
     }
 
     public function slugExists(string $slug, ?int $ignoreId = null): bool
