@@ -319,7 +319,7 @@ $pc-sidebar-w: 264px;
     &__area { min-height: 20rem; padding: 1rem 1.15rem; outline: none; font-size: 1.0625rem; line-height: 1.7; overflow-y: auto; max-height: 40rem; }
     &__area:empty::before { content: attr(data-placeholder); color: #8A8A86; }
     &__area h2 { font-family: var(--pc-font-narrow); font-weight: 700; font-size: 1.6rem; margin: 1.25rem 0 .6rem; }
-    &__area blockquote { background: var(--pc-yellow-soft); border-left: 4px solid var(--pc-yellow); padding: .75rem 1rem; border-radius: .35rem; }
+    &__area blockquote { background: var(--pc-yellow-soft); border: 1px solid var(--pc-yellow); padding: .75rem 1rem; border-radius: .35rem; }
     &__foot { display: flex; justify-content: space-between; padding: .5rem .85rem; border-top: 1px solid var(--pc-line); font-size: .8125rem; color: #6B6B6B; }
 }
 .pc-preset-chips { display: flex; flex-wrap: wrap; gap: .4rem; }
