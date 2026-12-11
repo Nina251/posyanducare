@@ -7,6 +7,49 @@ return [
     'contact_email' => env('POSYANDUCARE_CONTACT_EMAIL', 'halo@posyanducare.example'),
 
     /*
+    | Mode demonstrasi: menampilkan label "Data demonstrasi" dan daftar email akun
+    | demo di halaman login (tanpa password). Default nonaktif untuk produksi.
+    */
+    'demo_mode' => (bool) env('POSYANDUCARE_DEMO', false),
+    'demo_kader_email' => env('POSYANDUCARE_DEMO_KADER_EMAIL', 'kader@posyanducare.example'),
+
+    /*
+    | Atribusi foto ilustrasi (lisensi CC BY-SA 4.0 mewajibkan atribusi).
+    */
+    'photo_credit' => 'Foto: Wikimedia Commons, CC BY-SA 4.0 (Lefaan).',
+
+    /*
+    | Konten statis dari desain Figma (bukan data operasional).
+    */
+    'home_features' => [
+        ['title' => 'Jelas', 'text' => 'Jadwal, lokasi, dan layanan ditulis dengan bahasa sehari-hari.'],
+        ['title' => 'Mudah dibuka', 'text' => 'Cukup dari ponsel, tanpa daftar dan tanpa login.'],
+        ['title' => 'Tertata', 'text' => 'Data setiap Posyandu dikelola Admin dan kadernya sendiri.'],
+        ['title' => 'Untuk keluarga', 'text' => 'Dirancang untuk ibu, ayah, dan wali yang sibuk.'],
+    ],
+
+    'home_checklist' => [
+        ['title' => 'Buku KIA / KMS', 'text' => 'Selalu dibawa agar hasil timbang tercatat.'],
+        ['title' => 'Identitas', 'text' => 'KTP orang tua atau Kartu Keluarga bila diminta.'],
+        ['title' => 'Perlengkapan anak', 'text' => 'Popok, baju ganti, kain gendong untuk dacin.'],
+        ['title' => 'Kebutuhan pribadi', 'text' => 'Air minum, camilan sehat, mainan kecil.'],
+    ],
+
+    'posyandu_flow' => [
+        ['title' => 'Pendaftaran', 'text' => 'Serahkan Buku KIA ke kader di meja pertama.'],
+        ['title' => 'Penimbangan & pengukuran', 'text' => 'Anak ditimbang dan diukur panjang atau tinggi badannya.'],
+        ['title' => 'Pencatatan', 'text' => 'Hasil dicatat di KMS dan buku register Posyandu.'],
+        ['title' => 'Penyuluhan', 'text' => 'Kader menjelaskan hasil dan memberi saran gizi.'],
+        ['title' => 'Pelayanan kesehatan', 'text' => 'Imunisasi, vitamin A, atau pemeriksaan oleh bidan bila tersedia.'],
+    ],
+
+    'checklist_tips' => [
+        'Cek lagi tanggal dan jam di halaman Jadwal.',
+        'Datang di awal jam layanan agar antrean lebih pendek.',
+        'Bila anak demam tinggi, sampaikan ke kader sebelum imunisasi.',
+    ],
+
+    /*
     | Ukuran halaman (paginasi) per konteks.
     */
     'per_page' => [

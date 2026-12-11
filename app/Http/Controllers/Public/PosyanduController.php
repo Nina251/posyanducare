@@ -18,7 +18,7 @@ class PosyanduController extends Controller
     {
         $filters = $this->filters($request, ['search', 'city', 'district', 'village']);
 
-        return view('backend-testing.public.posyandu-index', [
+        return view('public.posyandu.index', [
             'posyandus' => $this->public->searchPosyandu($filters),
             'mapPoints' => $this->public->mapPoints($filters),
             'regions' => $this->public->regionOptions(),
@@ -31,6 +31,6 @@ class PosyanduController extends Controller
         $detail = $this->public->posyanduDetail($slug);
         abort_if($detail === null, 404);
 
-        return view('backend-testing.public.posyandu-show', $detail);
+        return view('public.posyandu.show', $detail);
     }
 }

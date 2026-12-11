@@ -1,0 +1,71 @@
+// Font self-hosted (OFL) — dibundel Vite, tanpa CDN.
+@import '@fontsource/archivo/400.css';
+@import '@fontsource/archivo/500.css';
+@import '@fontsource/archivo/600.css';
+@import '@fontsource/archivo/700.css';
+@import '@fontsource/archivo-narrow/600.css';
+@import '@fontsource/archivo-narrow/700.css';
+
+@import 'tokens';
+
+// ---- Bootstrap 5: variabel dipetakan ke token ----
+$primary: $pc-green;
+$secondary: $pc-muted;
+$success: $pc-green;
+$danger: $pc-red;
+$warning: $pc-yellow;
+$dark: $pc-ink;
+$light: $pc-paper-2;
+
+$body-bg: $pc-paper;
+$body-color: $pc-ink;
+$body-secondary-color: $pc-muted;
+$font-family-sans-serif: $pc-font-sans;
+$font-size-base: 1rem;
+$line-height-base: 1.5;
+$headings-font-weight: 700;
+$link-color: $pc-ink;
+$link-decoration: none;
+$link-hover-decoration: underline;
+
+$border-color: $pc-line;
+$border-radius: .5rem;
+$border-radius-sm: .375rem;
+$border-radius-lg: .75rem;
+
+$input-bg: $pc-white;
+$input-border-color: #D3D2CC;
+$input-padding-y: .66rem;
+$input-padding-x: .85rem;
+$input-focus-border-color: $pc-green;
+$input-focus-box-shadow: 0 0 0 .2rem rgba($pc-green, .18);
+$input-placeholder-color: #8A8A86;
+$form-label-font-weight: 600;
+$form-label-font-size: .875rem;
+$form-label-margin-bottom: .4rem;
+$form-select-indicator-color: $pc-ink;
+
+$btn-padding-y: .62rem;
+$btn-padding-x: 1.15rem;
+$btn-font-weight: 600;
+$btn-border-radius: .5rem;
+$btn-focus-box-shadow: 0 0 0 .2rem rgba($pc-green, .25);
+
+$table-cell-padding-y: 1rem;
+$table-cell-padding-x: 1rem;
+$table-border-color: $pc-line-soft;
+
+$offcanvas-horizontal-width: 560px;
+$offcanvas-backdrop-opacity: .45;
+$modal-backdrop-opacity: .45;
+
+$grid-breakpoints: (xs: 0, sm: 576px, md: 768px, lg: 992px, xl: 1200px, xxl: 1400px);
+$container-max-widths: (sm: 540px, md: 720px, lg: 960px, xl: 1140px, xxl: 1264px);
+
+@import 'bootstrap/scss/bootstrap';
+@import 'leaflet/dist/leaflet.css';
+
+@import 'base';
+@import 'components';
+@import 'public';
+@import 'panel';

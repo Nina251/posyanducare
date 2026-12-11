@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-label="PosyanduCare">
+  <rect x="3" y="6" width="30" height="27" rx="4" fill="#FFFFFF" stroke="#161616" stroke-width="2"/>
+  <path d="M3 10a4 4 0 0 1 4-4h22a4 4 0 0 1 4 4v4H3z" fill="#FFD23F" stroke="#161616" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="10" y="2.5" width="3" height="7" rx="1.5" fill="#161616"/>
+  <rect x="23" y="2.5" width="3" height="7" rx="1.5" fill="#161616"/>
+  <ellipse cx="18" cy="23.5" rx="6.6" ry="6" fill="none" stroke="#D8262E" stroke-width="2.4" transform="rotate(-10 18 23.5)"/>
+  <path d="M14.8 23.6l2.3 2.3 4.4-4.6" fill="none" stroke="#161616" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -12,6 +12,6 @@ class ChecklistController extends Controller
 {
     public function __invoke(): View
     {
-        return view('backend-testing.public.checklist', ['groups' => config('posyanducare.checklist')]);
+        return view('public.checklist', ['groups' => config('posyanducare.checklist')]);
     }
 }

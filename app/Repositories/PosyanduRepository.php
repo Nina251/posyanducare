@@ -51,6 +51,23 @@ class PosyanduRepository
             ->get();
     }
 
+    /**
+     * Posyandu aktif dengan jadwal terbit terdekat ("Posyandu pilihan bulan ini").
+     *
+     * @return Collection<int, Posyandu>
+     */
+    public function withNearestPublicSchedule(int $limit): Collection
+    {
+        return Posyandu::query()
+            ->active()
+            ->whereHas('nextPublicSchedule')
+            ->with('nextPublicSchedule')
+            ->get()
+            ->sortBy(fn (Posyandu $p) => $p->nextPublicSchedule->date->format('Y-m-d').' '.$p->nextPublicSchedule->start_time)
+            ->take($limit)
+            ->values();
+    }
+
     public function findPublicBySlug(string $slug): ?Posyandu
     {
         return Posyandu::query()->active()->where('slug', $slug)->first();

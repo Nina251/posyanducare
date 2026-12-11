@@ -15,7 +15,7 @@ class LoginController extends Controller
 
     public function create(): View
     {
-        return view('backend-testing.auth.login');
+        return view('auth.login');
     }
 
     public function store(LoginRequest $request): RedirectResponse

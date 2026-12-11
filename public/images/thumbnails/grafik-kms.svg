@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" width="400" height="250" aria-hidden="true">
+  <rect width="400" height="250" fill="#E4EFE9"/>
+  <rect x="45" y="28" width="310" height="192" rx="9" fill="#FFFFFF"/>
+  <g stroke="#DDD9CE" stroke-width="1.5">
+    <path d="M84 28v192M123 28v192M162 28v192M201 28v192M240 28v192M279 28v192M318 28v192"/>
+    <path d="M45 66h310M45 104h310M45 142h310M45 180h310"/>
+  </g>
+  <path d="M45 152c80-10 170-40 310-100v30c-140 50-230 75-310 88z" fill="#FFE28A" opacity=".9"/>
+  <path d="M45 172c90-8 180-35 310-90v34c-130 44-220 74-310 86z" fill="#A9D8BF" opacity=".9"/>
+  <polyline points="64,185 102,174 140,166 178,154 216,150 254,136 292,124 330,112" fill="none" stroke="#161616" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <g fill="#D8262E" stroke="#161616" stroke-width="2.5">
+    <circle cx="64" cy="185" r="6.5"/><circle cx="102" cy="174" r="6.5"/><circle cx="140" cy="166" r="6.5"/><circle cx="178" cy="154" r="6.5"/>
+    <circle cx="216" cy="150" r="6.5"/><circle cx="254" cy="136" r="6.5"/><circle cx="292" cy="124" r="6.5"/><circle cx="330" cy="112" r="6.5"/>
+  </g>
+  <rect x="45" y="28" width="310" height="192" rx="9" fill="none" stroke="#161616" stroke-width="4"/>
+</svg>

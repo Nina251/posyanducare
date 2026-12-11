@@ -31,7 +31,7 @@ class PublicPagesTest extends TestCase
         Posyandu::factory()->inactive()->create(['name' => 'Posyandu Seruni', 'city' => 'Kota Malang', 'district' => 'Klojen', 'village' => 'Samaan']);
 
         $this->get('/posyandu')->assertSee('Posyandu Melati')->assertSee('Posyandu Kemuning')->assertDontSee('Posyandu Seruni');
-        $this->get('/posyandu?search=Seruni')->assertDontSee('Posyandu Seruni')->assertSee('Tidak ada Posyandu yang cocok');
+        $this->get('/posyandu?search=Seruni')->assertDontSee('Posyandu Seruni')->assertSee('Posyandu tidak ditemukan');
         $this->get('/posyandu?city=Kota+Batu')->assertSee('Posyandu Kemuning')->assertDontSee('Posyandu Melati');
         $this->get('/posyandu?district=Klojen&village=Kauman')->assertSee('Posyandu Melati')->assertDontSee('Posyandu Kemuning');
         $this->get('/')->assertViewHas('active_posyandu_count', 2);

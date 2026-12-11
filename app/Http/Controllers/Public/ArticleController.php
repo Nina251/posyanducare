@@ -18,7 +18,7 @@ class ArticleController extends Controller
     {
         $filters = $this->filters($request, ['search', 'category']);
 
-        return view('backend-testing.public.articles', [
+        return view('public.articles.index', [
             'featured' => $this->public->featuredArticle(),
             'articles' => $this->public->articles($filters),
             'filters' => $filters,
@@ -30,6 +30,6 @@ class ArticleController extends Controller
         $data = $this->public->article($slug);
         abort_if($data === null, 404);
 
-        return view('backend-testing.public.article-show', $data);
+        return view('public.articles.show', $data);
     }
 }

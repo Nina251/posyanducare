@@ -10,6 +10,6 @@ class HomeController extends Controller
 {
     public function __invoke(PublicInformationService $public): View
     {
-        return view('backend-testing.public.home', $public->home() + ['regions' => $public->regionOptions()]);
+        return view('public.home', $public->home() + ['regions' => $public->regionOptions()]);
     }
 }

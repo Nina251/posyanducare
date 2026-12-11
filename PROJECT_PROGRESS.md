@@ -1,12 +1,12 @@
 # PROJECT_PROGRESS — PosyanduCare
 
-Terakhir diperbarui: 2026-12-10
+Terakhir diperbarui: 2026-12-11
 
 | Phase | Status | Bukti |
 |---|---|---|
 | 1. System Analysis | Selesai | `docs/01-system-analysis` (10 dokumen) |
 | 2. Database Design | Selesai | `docs/02-database-design` (8 dokumen, ERD Mermaid) |
-| 3. Project Init | Selesai | Laravel 13.46 + PHP 8.4.12 Laragon, MySQL 8.4.3 port 3307 |
+| 3. Project Init | Selesai | Laravel 13.46 + PHP 8.4.12 Laragon, MySQL 8.4.3 |
 | 4. DB Implementation | Selesai | 7 migrasi, factories, seeder idempoten; FK/UNIQUE/CHECK diverifikasi di MySQL — commit `b1fc9da` |
 | 5. Auth & Authorization | Selesai | Login/logout, rate limit, middleware `active`/`role`, 5 Policy |
 | 6. Backend CRUD | Selesai | Posyandu, Kader, Jadwal, Layanan, Artikel, Profil |
@@ -14,20 +14,34 @@ Terakhir diperbarui: 2026-12-10
 | 8. Dashboard Data Logic | Selesai | DashboardService Admin & Kader, angka dari database |
 | 9. Testing & Debugging | Selesai | 87 test / 465 assertion lulus; uji HTTP manual; Pint — commit `b8e5af4` |
 | 10. Completion Report | Selesai | `docs/04-backend-documentation`, README |
-| 11. Analisis desain Figma | Selesai | 30 frame diperiksa (publik, Admin, Kader, mobile); `docs/05-frontend-design/figma-design-reference.md` |
+| 11. Analisis desain Figma | Selesai | 30 frame diperiksa; `docs/05-frontend-design/figma-design-reference.md` |
+| 12. FE — Foundation | Selesai | Bootstrap 5.3 + Sass token `--pc-*`, Archivo (fontsource), ikon Lucide lokal, Chart.js, Leaflet via Vite; Tailwind dilepas |
+| 13. FE — Website publik | Selesai | Beranda, Cari Posyandu (daftar + peta Leaflet), detail, Jadwal (daftar + kalender), Layanan, Edukasi + artikel, Checklist (localStorage), Login; dicek visual vs Figma pada 1440px |
+| 14. FE — Dashboard Admin | Belum | — |
+| 15. FE — Dashboard Kader | Belum | — |
+| 16. FE — Responsive, keamanan, uji akhir | Belum | — |
+
+## Keputusan frontend
+- Peta: Leaflet + tile OpenStreetMap, pin dari koordinat yang dicatat Admin (label jujur di peta).
+- Grafik: Chart.js bar horizontal. Editor artikel: contenteditable ringan tanpa dependensi, disanitasi di backend.
+- Mode demo: `POSYANDUCARE_DEMO` (default `false`) menampilkan label "Data demonstrasi" dan email demo — password tidak pernah ditampilkan.
+- Foto kegiatan: Wikimedia Commons CC BY-SA 4.0 (`public/images/CREDITS.md`).
+- Teks empty state Cari Posyandu mengikuti desain ("Posyandu tidak ditemukan"); assertion test disesuaikan.
+- `tests/TestCase` memanggil `withoutVite()` agar test tidak bergantung pada hasil build.
 
 ## Data seed (database dev)
 8 Posyandu (1 nonaktif), 9 user (1 Admin, 8 Kader; 1 nonaktif), 27 jadwal (1 draf, 1 dibatalkan), 22 layanan, 8 artikel (7 terbit, 1 draf).
 
+## Catatan environment
+- Port 3307 kini dipakai MariaDB XAMPP (bukan milik proyek). Selama sesi ini Laragon MySQL dijalankan di port 3308 dan server dev memakai `DB_PORT=3308` sebagai variabel lingkungan (`.env` tidak diubah).
+
 ## Belum dikerjakan / keterbatasan
-- Desain final Figma belum diintegrasikan; view saat ini `resources/views/backend-testing` (sementara).
-- Frame Figma berupa bitmap datar; token resmi hanya dari frame Fondasi (lihat referensi desain §1).
-- Keputusan terbuka: peta (Leaflet vs skematis), editor artikel, flag mode demo (referensi desain §9).
-- Lupa password tidak dibuat (reset dilakukan Admin; tabel `password_reset_tokens` dihapus sesuai scope).
+- Panel Admin, panel Kader, dan halaman Profil masih memakai view sementara `resources/views/backend-testing`.
+- Frame Figma berupa bitmap datar; token resmi hanya dari frame Fondasi.
+- Lupa password tidak dibuat (reset dilakukan Admin).
 - Belum push ke GitHub (menunggu persetujuan).
 
 ## Langkah berikutnya
-1. Putuskan hal terbuka di referensi desain §9.
-2. Ganti Tailwind dengan Bootstrap 5 + font Archivo via Vite (lokal proyek).
-3. Integrasi view final sesuai `docs/05-frontend-design/figma-design-reference.md` dan `docs/04-backend-documentation/frontend-integration-guide.md`.
-4. Jalankan ulang test setelah integrasi.
+1. Layout panel (sidebar, topbar) + dashboard & CRUD Admin.
+2. Dashboard & CRUD Kader (tanpa aksi hapus).
+3. Cek responsive (frame mobile), keamanan, uji fungsional Playwright.

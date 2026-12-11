@@ -27,12 +27,20 @@ class PublicInformationService
     public function home(): array
     {
         $counts = $this->posyandus->countByStatus();
+        $month = CarbonImmutable::today()->startOfMonth();
+        $twoWeeks = CarbonImmutable::today()->addDays(13);
+        $upcoming = $this->schedules->upcoming(null, 6, publicOnly: true);
 
         return [
             'active_posyandu_count' => $counts['active'],
-            'upcoming_schedules' => $this->schedules->upcoming(null, 6, publicOnly: true),
+            'upcoming_schedules' => $upcoming->filter(fn ($s) => $s->date->lte($twoWeeks))->values(),
+            'next_schedule' => $upcoming->first(),
             'latest_articles' => $this->articles->latestPublished(3),
             'service_groups' => $this->services->publicGrouped([])->take(6),
+            'calendar_month' => $month,
+            'calendar' => $this->calendar([], $month),
+            'districts' => $this->posyandus->countPerDistrict(),
+            'featured_posyandus' => $this->posyandus->withNearestPublicSchedule(3),
         ];
     }
 

@@ -1,0 +1,49 @@
+// Token desain PosyanduCare — "Kalender Warga".
+// Sumber resmi: Figma Variables frame "Fondasi" (node 1:88). Warna turunan diukur
+// dari screenshot frame (lihat docs/05-frontend-design/figma-design-reference.md §3).
+
+// Inti (Figma Variables)
+$pc-paper: #FBFBF7;
+$pc-ink: #161616;
+$pc-red: #D8262E;
+$pc-green: #0F6B4A;
+$pc-yellow: #FFD23F;
+
+// Turunan
+$pc-paper-2: #F2F1EA;
+$pc-white: #FFFFFF;
+$pc-line: #DADAD5;
+$pc-line-soft: #E7E6E0;
+$pc-muted: #6B6B6B;
+$pc-mint: #E4EFE9;
+$pc-green-2: #3E8D6D;
+$pc-green-dark: #0A3F2B;
+$pc-yellow-soft: #FFF3C4;
+$pc-red-soft: #FCE4E4;
+$pc-chip: #EFEEE6;
+$pc-track: #F1F0EA;
+
+$pc-font-sans: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+$pc-font-narrow: 'Archivo Narrow', 'Archivo', system-ui, sans-serif;
+
+:root {
+    --pc-paper: #{$pc-paper};
+    --pc-paper-2: #{$pc-paper-2};
+    --pc-ink: #{$pc-ink};
+    --pc-red: #{$pc-red};
+    --pc-green: #{$pc-green};
+    --pc-green-2: #{$pc-green-2};
+    --pc-green-dark: #{$pc-green-dark};
+    --pc-yellow: #{$pc-yellow};
+    --pc-white: #{$pc-white};
+    --pc-line: #{$pc-line};
+    --pc-line-soft: #{$pc-line-soft};
+    --pc-muted: #{$pc-muted};
+    --pc-mint: #{$pc-mint};
+    --pc-yellow-soft: #{$pc-yellow-soft};
+    --pc-red-soft: #{$pc-red-soft};
+    --pc-chip: #{$pc-chip};
+    --pc-track: #{$pc-track};
+    --pc-font-sans: #{$pc-font-sans};
+    --pc-font-narrow: #{$pc-font-narrow};
+}

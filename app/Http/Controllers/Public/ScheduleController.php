@@ -19,7 +19,7 @@ class ScheduleController extends Controller
         $filters = $this->filters($request, ['search', 'city', 'posyandu_id', 'status', 'month']);
         $month = $this->public->resolveMonth($filters['month']);
 
-        return view('backend-testing.public.schedules', [
+        return view('public.schedules', [
             'month' => $month,
             'schedules' => $this->public->schedulesForMonth($filters, $month),
             'calendar' => $this->public->calendar($filters, $month),

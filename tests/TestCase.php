@@ -8,6 +8,13 @@ use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 
 abstract class TestCase extends BaseTestCase
 {
+    protected function setUp(): void
+    {
+        parent::setUp();
+        // Feature test tidak bergantung pada manifest hasil build Vite.
+        $this->withoutVite();
+    }
+
     protected function admin(array $attributes = []): User
     {
         return User::factory()->admin()->create($attributes);

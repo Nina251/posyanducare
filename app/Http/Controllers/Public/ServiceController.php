@@ -13,7 +13,7 @@ class ServiceController extends Controller
     {
         $filters = $this->filters($request, ['search', 'posyandu_id', 'category']);
 
-        return view('backend-testing.public.services', [
+        return view('public.services', [
             'groups' => $public->serviceGroups($filters),
             'posyanduOptions' => $public->posyanduOptions(),
             'filters' => $filters,
