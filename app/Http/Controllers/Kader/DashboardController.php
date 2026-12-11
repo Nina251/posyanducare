@@ -11,6 +11,6 @@ class DashboardController extends Controller
 {
     public function __invoke(Request $request, DashboardService $dashboard): View
     {
-        return view('backend-testing.kader.dashboard', $dashboard->kader($request->user()));
+        return view('kader.dashboard', $dashboard->kader($request->user()));
     }
 }

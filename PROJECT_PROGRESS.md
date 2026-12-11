@@ -18,7 +18,7 @@ Terakhir diperbarui: 2026-12-11
 | 12. FE — Foundation | Selesai | Bootstrap 5.3 + Sass token `--pc-*`, Archivo (fontsource), ikon Lucide lokal, Chart.js, Leaflet via Vite; Tailwind dilepas |
 | 13. FE — Website publik | Selesai | Beranda, Cari Posyandu (daftar + peta Leaflet), detail, Jadwal (daftar + kalender), Layanan, Edukasi + artikel, Checklist (localStorage), Login; dicek visual vs Figma pada 1440px |
 | 14. FE — Dashboard Admin | Selesai | Layout panel (sidebar, topbar), dashboard (sapaan, 4 statistik, grafik Chart.js per kecamatan, jadwal mendatang, aktivitas), CRUD Posyandu/Kader/Jadwal/Layanan/Artikel dengan laci form, editor artikel, Pengaturan Akun; diuji Playwright (validasi, wilayah bertingkat, tambah/ubah/hapus) |
-| 15. FE — Dashboard Kader | Belum | — |
+| 15. FE — Dashboard Kader | Selesai | Dashboard (sapaan, kegiatan berikutnya, panel Posyandu bertugas, 3 statistik, jadwal mendatang, aksi cepat, aktivitas), Jadwal & Layanan dengan callout gembok dan tanpa aksi hapus, form dengan Posyandu terkunci + lokasi otomatis, Profil (email read-only); diuji Playwright: 0 tombol hapus, Posyandu lain & area Admin 403 |
 | 16. FE — Responsive, keamanan, uji akhir | Belum | — |
 
 ## Keputusan frontend
@@ -44,5 +44,5 @@ Terakhir diperbarui: 2026-12-11
 
 ## Langkah berikutnya
 1. Halaman error 403/404/419/500 sesuai pola desain.
-2. Dashboard & CRUD Kader (tanpa aksi hapus).
+2. Uji fungsional tambahan sesuai kebutuhan.
 3. Cek responsive (frame mobile), keamanan, uji fungsional Playwright.

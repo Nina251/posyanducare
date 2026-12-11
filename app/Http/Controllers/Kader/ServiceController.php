@@ -22,7 +22,7 @@ class ServiceController extends Controller
         $this->authorize('viewAny', Service::class);
         $filters = $this->filters($request, ['search', 'category']);
 
-        return view('backend-testing.services.index', [
+        return view('panel.services.index', [
             'services' => $this->services->paginateFor($request->user(), $filters),
             'filters' => $filters,
             'posyanduOptions' => collect(),
@@ -34,7 +34,7 @@ class ServiceController extends Controller
     {
         $this->authorize('create', Service::class);
 
-        return view('backend-testing.services.form', ['service' => new Service(['is_active' => true]), 'posyanduOptions' => collect(), 'routePrefix' => 'kader']);
+        return view('panel.services.form', ['service' => new Service(['is_active' => true]), 'posyanduOptions' => collect(), 'routePrefix' => 'kader']);
     }
 
     public function store(ServiceRequest $request): RedirectResponse
@@ -48,14 +48,14 @@ class ServiceController extends Controller
     {
         $this->authorize('view', $service);
 
-        return view('backend-testing.services.show', ['service' => $service->load(['posyandu', 'creator', 'editor']), 'routePrefix' => 'kader']);
+        return view('panel.services.show', ['service' => $service->load(['posyandu', 'creator', 'editor']), 'routePrefix' => 'kader']);
     }
 
     public function edit(Service $service): View
     {
         $this->authorize('update', $service);
 
-        return view('backend-testing.services.form', ['service' => $service, 'posyanduOptions' => collect(), 'routePrefix' => 'kader']);
+        return view('panel.services.form', ['service' => $service, 'posyanduOptions' => collect(), 'routePrefix' => 'kader']);
     }
 
     public function update(ServiceRequest $request, Service $service): RedirectResponse
