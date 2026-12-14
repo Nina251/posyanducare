@@ -282,21 +282,38 @@
 .pc-progress { height: .55rem; background: var(--pc-track); border-radius: 999px; overflow: hidden; > span { display: block; height: 100%; background: var(--pc-green); transition: width .2s ease; } }
 
 // Login
+// Login: satu kartu ringkas di tengah layar (panel hijau + form berdampingan).
 .pc-login {
     min-height: 100vh;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    @media (max-width: 991.98px) { grid-template-columns: 1fr; }
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1.25rem;
+    background: var(--pc-paper-2);
+    @media (max-width: 991.98px) { padding: 0; align-items: stretch; }
+    &__card {
+        width: 100%;
+        max-width: 60rem;
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+        background: var(--pc-paper);
+        border: 1.5px solid var(--pc-ink);
+        border-radius: .9rem;
+        overflow: hidden;
+        box-shadow: 0 18px 40px -24px rgba(22, 22, 22, .35);
+        @media (max-width: 991.98px) { grid-template-columns: 1fr; grid-template-rows: auto 1fr; max-width: none; border: 0; border-radius: 0; box-shadow: none; }
+    }
     &__aside {
         background: var(--pc-green);
         color: #fff;
-        padding: 2.5rem 3.5rem 3rem;
+        padding: 2.25rem 2.25rem 2.5rem;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        gap: 2.5rem;
+        gap: 2rem;
         @media (max-width: 991.98px) { padding: 1.5rem; }
     }
+    &__headline { font-size: 2.75rem; line-height: 1.02; }
     &__mark { background: var(--pc-yellow); color: var(--pc-ink); padding: 0 .15em; }
     &__role {
         border: 1px solid rgba(255, 255, 255, .35);
@@ -306,8 +323,8 @@
         strong { display: block; margin-bottom: .2rem; }
         small { color: rgba(255, 255, 255, .85); }
     }
-    &__main { display: flex; align-items: center; justify-content: center; padding: 2.5rem 1.5rem; }
-    &__form { width: 100%; max-width: 27rem; }
+    &__main { display: flex; align-items: center; justify-content: center; padding: 2.75rem 2.75rem; @media (max-width: 991.98px) { padding: 2rem 1.5rem; } }
+    &__form { width: 100%; max-width: 25rem; }
 }
 
 // Peta

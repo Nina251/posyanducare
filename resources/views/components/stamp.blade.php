@@ -2,7 +2,7 @@
 {{-- Stempel status: menerima ScheduleStatus, ArticleStatus, PublicationStatus, atau 'active'/'inactive'. --}}
 @php
     [$modifier, $label] = match (true) {
-        $status === \App\Enums\ScheduleStatus::Upcoming => ['is-upcoming', 'Akan Datang'],
+        $status === \App\Enums\ScheduleStatus::Upcoming => ['is-upcoming', 'Akan datang'],
         $status === \App\Enums\ScheduleStatus::Completed => ['is-completed', 'Selesai'],
         $status === \App\Enums\ScheduleStatus::Cancelled => ['is-cancelled', 'Dibatalkan'],
         $status === \App\Enums\ArticleStatus::Published => ['is-published', 'Published'],

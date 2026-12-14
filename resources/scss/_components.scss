@@ -116,6 +116,34 @@
     &.is-completed, &.is-inactive { color: #6F6F6A; }
     &.is-cancelled { color: var(--pc-red); }
     &.is-draft { color: #8A6A00; }
+
+    // "Akan datang": pil lembut dengan titik hijau, bukan stempel miring.
+    &.is-upcoming {
+        display: inline-flex;
+        align-items: center;
+        gap: .45rem;
+        padding: .32rem .8rem .32rem .65rem;
+        border: 1px solid rgba(15, 107, 74, .22);
+        border-radius: 999px;
+        box-shadow: none;
+        background: var(--pc-mint);
+        color: var(--pc-green-dark);
+        font-family: var(--pc-font-sans);
+        font-size: .8125rem;
+        font-weight: 600;
+        letter-spacing: 0;
+        text-transform: none;
+        transform: none;
+        &::before {
+            content: '';
+            width: .5rem;
+            height: .5rem;
+            border-radius: 50%;
+            background: var(--pc-green);
+            box-shadow: 0 0 0 3px rgba(15, 107, 74, .18);
+            flex-shrink: 0;
+        }
+    }
 }
 
 // Titik status di tabel

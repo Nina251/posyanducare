@@ -4,12 +4,13 @@
 
 @section('body')
     <main id="konten" class="pc-login">
+        <div class="pc-login__card">
         <section class="pc-login__aside" aria-label="Tentang area pengelola">
             <a href="{{ route('public.home') }}" class="pc-brand"><img src="{{ asset('images/logo.svg') }}" alt="" width="34" height="34"> PosyanduCare</a>
-            <p class="pc-display d-none d-lg-block" style="font-size:clamp(3rem,4vw + 1rem,4rem);line-height:1;max-width:20rem">
+            <p class="pc-display pc-login__headline d-none d-lg-block">
                 Kalender Posyandu dirawat oleh <span style="color:var(--pc-yellow)">kader dan admin</span>.
             </p>
-            <div class="d-none d-lg-block" style="max-width:27.5rem">
+            <div class="d-none d-lg-block">
                 <div class="pc-login__role d-flex gap-3 mb-3">
                     <x-icon name="shield-check" size="22" />
                     <span><strong>Admin</strong><small>Mengelola seluruh Posyandu, akun kader, jadwal, layanan, dan artikel.</small></span>
@@ -68,5 +69,6 @@
                 @endif
             </div>
         </section>
+        </div>
     </main>
 @endsection
