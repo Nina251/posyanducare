@@ -19,6 +19,14 @@ return Application::configure(basePath: dirname(__DIR__))
             'active' => EnsureUserIsActive::class,
         ]);
 
+        // Di Vercel, HTTPS diakhiri di proxy; percayai header X-Forwarded-* agar URL
+        // dan cookie aman dibuat dengan skema https. Hanya di Vercel (variabel VERCEL
+        // diisi otomatis oleh platform), supaya di tempat lain IP klien tidak bisa
+        // dipalsukan lewat header untuk mengakali pembatasan percobaan login.
+        if (getenv('VERCEL') || isset($_SERVER['VERCEL'])) {
+            $middleware->trustProxies(at: '*');
+        }
+
         // Tamu yang membuka halaman terproteksi diarahkan ke login (FR-AUTH-006).
         $middleware->redirectGuestsTo(fn () => route('login'));
 
